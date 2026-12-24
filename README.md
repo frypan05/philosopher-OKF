@@ -7,6 +7,7 @@ The knowledge lives in an [Open Knowledge Format](https://okf.md/spec/) (OKF) bu
 ![Example Output](image.png)
 ![E-1](image_2.png)
 ![E-2](image_1.png)
+![E-3](image_3.png)
 
 ## Layout
 

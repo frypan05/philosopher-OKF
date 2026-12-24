@@ -2,59 +2,31 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MCP and ACP: two protocols that make AI programs talk</title><style>
-:root{--ink:#1d1c1b;--mut:#6c6863;--line:#e6e3de;--hl:#fde7c4;--ac:#5b4fc7;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--serif:"Source Serif 4",Charter,"Iowan Old Style",Georgia,serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:#f6f6f5;color:var(--ink);font:17px/1.85 var(--serif)}
-.sheet{max-width:56rem;margin:0 auto;background:#fff;padding:3.5rem 1.25rem 4rem}
-.col{max-width:34rem;margin:0 auto}
-.eyebrow,.cap,figcaption,th,summary,.node,.bar,.src{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em}
-.eyebrow{font-size:.62rem;color:var(--mut);text-align:center}
-header{text-align:center}
-h1{font-weight:400;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.12;margin:1rem 0 1.4rem}
-.deck{color:var(--mut);font-size:.95rem;line-height:1.9;margin:0 auto 1.3rem}
-.orig{font:.7rem var(--mono);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
-hr{border:0;border-top:1px solid var(--mut);width:1.2rem;margin:3rem auto}
-h2{font-size:1rem;margin:3.2rem 0 1rem}h3{font-size:.95rem;font-style:italic;margin:2rem 0 .6rem}
-p,li,dd{font-size:.95rem}p{margin:0 0 1.25rem;text-align:justify;hyphens:auto}
-mark{background:var(--hl);color:inherit;padding:.1em .2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-a{color:inherit}a.src{font-size:.58rem;color:var(--mut);text-decoration:none;border-bottom:1px dotted var(--mut);white-space:nowrap}
-.note{font:.78rem/1.6 var(--mono);color:var(--mut);border-left:2px solid var(--line);padding:.2rem .8rem;margin:1.5rem 0}
-figure{margin:2.5rem 0;text-align:center}img{max-width:100%;height:auto}
-figcaption,.cap{font-size:.6rem;line-height:1.5;color:var(--mut);margin-top:.8rem}
-.flow{display:flex;flex-wrap:wrap;justify-content:center;gap:1.8rem 1.6rem;margin:1rem 0}
-.node{position:relative;border:1px solid #cfcaf0;background:#f3f2fc;border-radius:8px;padding:.6rem .75rem;font-size:.62rem;line-height:1.4;min-width:6.5rem}
-.node small{display:block;color:var(--mut);font-size:.55rem}
-.node.in{border-color:#f0c9a0;background:#fdf1e3}.node.fz{border-color:#d9d6d1;background:#faf9f8}
-.node:not(:last-child):after{content:"\2192";position:absolute;right:-1.25rem;top:50%;transform:translateY(-50%);color:var(--ac);font-size:.9rem}
-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:1.5rem 0}
-th,td{padding:.5rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:.58rem;color:var(--mut)}
-.bar{display:grid;grid-template-columns:7rem 1fr 2.5rem;gap:.6rem;align-items:center;font-size:.62rem;margin:.4rem 0}
-.bar i{height:.55rem;border-radius:2px;background:linear-gradient(90deg,var(--ac) var(--v),#eee 0)}
-.tl{list-style:none;margin:1.5rem 0;padding:0 0 0 1.1rem;border-left:1px solid var(--line)}
-.tl li{position:relative;margin:0 0 1rem}
-.tl li:before{content:"";position:absolute;left:-1.45rem;top:.7em;width:.55rem;height:.55rem;border-radius:50%;background:#fff;border:1px solid var(--ac)}
-.tl b{font:.65rem var(--mono);letter-spacing:.08em;margin-right:.6rem}
-.kg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin:1.5rem 0}
-.kg>div{display:flex;flex-direction:column;gap:.5rem;position:relative}
-.kg>div+div:before{content:"\2192";position:absolute;left:-1.2rem;top:50%;color:var(--ac)}
-.kg h4{margin:0;font:.58rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);text-align:center}
-.kg a{border:1px solid var(--line);border-radius:6px;padding:.4rem .6rem;font-size:.8rem;text-align:center;text-decoration:none}
-.kg .me{border-color:var(--ac);background:#f3f2fc}
-.eq{text-align:center;font-size:1.05rem;margin:1.5rem 0}
-pre{overflow:auto;background:#f6f6f5;border:1px solid var(--line);border-radius:6px;padding:1rem;font:.78rem/1.6 var(--mono)}code{font-family:var(--mono);font-size:.85em}
-details{border-top:1px solid var(--line);padding:.7rem 0}summary{cursor:pointer;font-size:.62rem}
-.refs{list-style:none;counter-reset:r;padding:0;margin:1.5rem 0}
-.refs li{counter-increment:r;position:relative;padding:1rem 0 1rem 2.2rem;border-top:1px solid var(--line)}
-.refs li:before{content:counter(r) ".";position:absolute;left:0;top:1.2rem;font:.6rem var(--mono);color:var(--mut)}
-.refs a.t{font-weight:700;font-size:.9rem;text-decoration:none}
-.refs .d{display:block;font-size:.75rem;line-height:1.6;color:var(--mut)}
-footer{text-align:center;font:.6rem var(--mono);color:var(--mut);margin-top:3rem}
-@media(min-width:900px){figure>.flow{margin-left:-10rem;margin-right:-10rem}}
-@media(max-width:560px){.kg{grid-template-columns:1fr}.kg>div+div:before{content:"\2193";left:50%;top:-1.3rem}.bar{grid-template-columns:5rem 1fr 2rem}}
-@media(max-width:820px){.flow{flex-direction:column;align-items:center}.node:not(:last-child):after{content:"\2193";right:auto;left:50%;top:auto;bottom:-1.4rem;transform:translateX(-50%)}}
+:root{--ink:#1d1c1b;--mut:#6c6863;--line:#e6e3de;--hl:#fde7c4;--ac:#5b4fc7;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--serif:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--sh:0 2px 4px rgba(0,0,0,.07),0 10px 30px rgba(0,0,0,.1)}*{box-sizing:border-box}body{margin:0;background:#f6f6f5;color:var(--ink);font:17px/1.85 var(--serif)}.page{max-width:56rem;margin:2rem auto;background:#fff;box-shadow:var(--sh)}.toc{padding:1.1rem 1.5rem;border-bottom:1px solid var(--line);font:.7rem/2.05 var(--mono);display:flex;flex-direction:row;flex-wrap:wrap;gap:0 1.2rem}.toc b{width:100%;font-size:.7rem;font-weight:600;margin:0 0 .35rem;letter-spacing:.02em}.toc a{text-decoration:none;color:var(--mut)}.toc a:hover{color:var(--ink)}.sheet{padding:2.5rem 3rem 3.5rem;min-width:0}.col{max-width:38rem;margin:0 auto}header{text-align:center}.eyebrow,.cap,figcaption,th,.src,.kg h4{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em}.eyebrow{font-size:.62rem;color:var(--mut);text-align:center}h1{font-weight:400;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.12;margin:1rem 0 1.4rem}.deck{color:var(--mut);font-size:.95rem;line-height:1.9;margin:0 auto 1.3rem}.orig{font:.7rem var(--mono);text-decoration:none;border-bottom:1px solid var(--line)}hr{border:0;border-top:1px solid var(--mut);width:1.2rem;margin:3rem auto}h2{font-size:1rem;margin:3.2rem 0 1rem}h3{font-size:.95rem;font-style:italic;margin:2rem 0 .6rem}p,li,dd{font-size:.95rem}p{margin:0 0 1.25rem;text-align:justify;hyphens:auto}mark{background:var(--hl);color:inherit;padding:.1em .2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}a{color:inherit}a.src{font-size:.58rem;color:var(--mut);text-decoration:none;border-bottom:1px dotted var(--mut);white-space:nowrap}.note{font:.78rem/1.6 var(--mono);color:var(--mut);border-left:2px solid var(--line);padding:.2rem .8rem;margin:1.5rem 0}figure{margin:2.5rem 0;text-align:center}figcaption,.cap{font-size:.6rem;line-height:1.5;color:var(--mut);margin-top:.8rem}table{width:100%;border-collapse:collapse;font-size:.85rem;margin:1.5rem 0;box-shadow:var(--sh);border-radius:8px;overflow:hidden}th,td{padding:.5rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:.58rem;color:var(--mut)}.kg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin:1.5rem 0}.kg>div{display:flex;flex-direction:column;gap:.5rem;position:relative}.kg>div+div:before{content:"\2192";position:absolute;left:-1.2rem;top:50%;color:var(--ac)}.kg h4{margin:0;font-size:.58rem;color:var(--mut);text-align:center}.kg a{border:1px solid var(--line);border-radius:6px;padding:.4rem .6rem;font-size:.8rem;text-align:center;text-decoration:none}.kg .me{border-color:var(--ac);background:#f3f2fc}code{font-family:var(--mono);font-size:.85em}.refs{list-style:none;counter-reset:r;padding:0;margin:1.5rem 0}.refs li{counter-increment:r;position:relative;padding:1rem 0 1rem 2.2rem;border-top:1px solid var(--line)}.refs li:before{content:counter(r) ".";position:absolute;left:0;top:1.2rem;font:.6rem var(--mono);color:var(--mut)}.refs a.t{font-weight:700;font-size:.9rem;text-decoration:none}.refs .d{display:block;font-size:.75rem;line-height:1.6;color:var(--mut)}footer{text-align:center;font:.75rem var(--mono);color:var(--mut);margin-top:3rem}footer a{color:var(--ac);text-decoration:underline}@media(min-width:1344px){.toc{position:fixed;top:4.5rem;left:calc(50% - 41rem);width:11.5rem;padding:0;border-bottom:0;flex-direction:column;flex-wrap:nowrap;gap:0}.toc b{width:auto;margin:0 0 .6rem}}@media(max-width:640px){.page{margin:0}.sheet{padding:1.75rem 1.25rem 3rem}}@media(max-width:560px){.kg{grid-template-columns:1fr}.kg>div+div:before{content:"\2193";left:50%;top:-1.3rem}}
+.flow{--ax:#555;list-style:none;position:relative;display:grid;grid-auto-columns:minmax(0,1fr);grid-template-rows:1fr 1fr;margin:1.5rem 0;padding:0;text-align:left;font:.68rem/1.55 var(--mono);-webkit-print-color-adjust:exact;print-color-adjust:exact}.flow::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--ax)}.flow::after{content:"";position:absolute;right:0;top:50%;width:.5rem;height:.5rem;border:solid var(--ax);border-width:1px 1px 0 0;transform:translateY(calc(-50% + .5px)) rotate(45deg)}.flow li{--g:2rem;--c:#0a0a0a;position:relative;min-width:0;margin:0;padding:0 .4rem 0 1rem;font-size:inherit;overflow-wrap:break-word}.flow li::before{content:"";position:absolute;left:0;width:.6rem;height:.6rem;border-radius:50%;background:var(--c)}.flow li::after{content:"";position:absolute;left:calc(.3rem - .5px);border-left:1px dashed var(--ax)}.flow b{display:block;font:600 .72rem/1.5 var(--serif)}.flow span{display:block}.flow li:nth-child(odd){grid-row:1;align-self:end;padding-bottom:var(--g)}.flow li:nth-child(odd)::before{top:.25rem}.flow li:nth-child(odd)::after{top:1rem;bottom:0}.flow li:nth-child(odd) span{width:fit-content;max-width:100%;margin-top:.4rem;padding:.3rem .65rem;border-radius:.6rem;background:var(--c);color:#111}.flow li:nth-child(even){grid-row:2;align-self:start;padding-top:var(--g)}.flow li:nth-child(even)::before{top:calc(var(--g) + .25rem)}.flow li:nth-child(even)::after{top:0;height:calc(var(--g) + .25rem)}.flow li:nth-child(8n+1){--c:#de6538}.flow li:nth-child(8n+3){--c:#f7dc52}.flow li:nth-child(8n+5){--c:#8699f5}.flow li:nth-child(8n+7){--c:#76bb87}.flow li:nth-child(4n+2),.flow li:nth-child(4n+3){--g:5rem}.flow li:nth-child(1){grid-column:1/span 2}.flow li:nth-child(2){grid-column:2/span 2}.flow li:nth-child(3){grid-column:3/span 2}.flow li:nth-child(4){grid-column:4/span 2}.flow li:nth-child(5){grid-column:5/span 2}.flow li:nth-child(6){grid-column:6/span 2}.flow li:nth-child(7){grid-column:7/span 2}.flow li:nth-child(8){grid-column:8/span 2}@media(min-width:900px){figure>.flow{margin-left:-5rem;margin-right:-5rem}}@media(max-width:640px){.flow{display:block}.flow::before{left:.3rem;right:auto;top:0;bottom:0;border-top:0;border-left:1px solid var(--ax)}.flow::after{top:auto;bottom:0;left:.3rem;right:auto;transform:translateX(-50%) rotate(135deg)}.flow li:nth-child(n){padding:0 0 1.2rem 1.4rem}.flow li:nth-child(n)::before{top:.25rem}.flow li:nth-child(n)::after{display:none}}
+/* timeline -- <ol class="tl"><li><b>1936</b>What happened and why it matters.</li></ol> */
+.tl{list-style:none;margin:1.5rem 0;padding:0 0 0 1.1rem;border-left:1px solid var(--line)}.tl li{position:relative;margin:0 0 1rem}.tl li:before{content:"";position:absolute;left:-1.45rem;top:.7em;width:.55rem;height:.55rem;border-radius:50%;background:#fff;border:1px solid var(--ac)}.tl b{font:.65rem var(--mono);letter-spacing:.08em;margin-right:.6rem}
+/* code block; inline <code> is already styled by the base */
+pre{overflow:auto;background:#f6f6f5;border:1px solid var(--line);border-radius:8px;padding:1rem;font:.78rem/1.6 var(--mono);box-shadow:var(--sh)}
+/* print polish */
 @media print{body{background:#fff}.sheet{padding:0}.orig{display:none}}
 </style></head>
-<body><div class="sheet"><div class="col">
+<body><div class="page">
+
+<nav class="toc" aria-label="Reference topics">
+  <b>MCP and ACP</b>
+  <a href="#s1">Two protocols, one problem</a>
+  <a href="#s2">MCP primitives and transports</a>
+  <a href="#s3">ACP prompt turns</a>
+  <a href="#s4">Where MCP and ACP meet</a>
+  <a href="#s5">Their histories</a>
+  <a href="#s6">How the ideas connect</a>
+  <a href="#s7">What this does not show</a>
+  <a href="#s8">Go deeper</a>
+  <a href="#refs">References</a>
+</nav>
+
+<div class="sheet"><div class="col">
 
 <header id="top">
   <div class="eyebrow">Technology &amp; Engineering · Deep</div>
@@ -64,13 +36,12 @@ footer{text-align:center;font:.6rem var(--mono);color:var(--mut);margin-top:3rem
 </header>
 <hr>
 
-<figure><div class="flow">
-  <div class="node in">User<small>writes one prompt</small></div>
-  <div class="node">Editor<small>ACP client</small></div>
-  <div class="node">Agent<small>ACP server, MCP client</small></div>
-  <div class="node fz">MCP servers<small>tools and data</small></div>
-</div>
-<figcaption>One conversation crosses two protocols: the editor speaks ACP to the agent, and the agent speaks MCP to its tools.</figcaption></figure>
+<figure><ol class="flow" aria-label="User prompt crosses ACP then MCP in four steps">
+  <li><b>User</b><span>writes one prompt</span></li>
+  <li><b>Editor</b><span>ACP client</span></li>
+  <li><b>Agent</b><span>ACP server, MCP client</span></li>
+  <li><b>MCP servers</b><span>tools and data</span></li>
+</ol><figcaption>One conversation crosses two protocols: the editor speaks ACP to the agent, and the agent speaks MCP to its tools.</figcaption></figure>
 
 <h2 id="s1">Two protocols, one problem: nobody wants N × M integrations</h2>
 <p>Before any standard existed, connecting an AI application to an external service meant writing bespoke glue for each pair: one integration for your editor talking to one agent, another for that agent talking to GitHub, a third for the database, and so on. With <em>N</em> applications and <em>M</em> tools, the work grows as <em>N × M</em>. Both MCP and ACP attack this multiplication, but at different layers of the stack. <a class="src" href="#r1">[Introduction]</a></p>
@@ -88,13 +59,12 @@ footer{text-align:center;font:.6rem var(--mono);color:var(--mut);margin-top:3rem
 <p>An MCP deployment has three roles. The <strong>host</strong> is the AI application (Claude Code, VS Code, ChatGPT). For every configured server the host instantiates one <strong>client</strong>, and each client holds a dedicated connection to one <strong>server</strong> — the program that actually knows how to touch the filesystem, query the database, or call an API. <a class="src" href="#r2">[Architecture]</a></p>
 <p>How that connection works is the <em>transport layer</em>, and there are exactly two standard answers. <strong>Stdio</strong>: the host spawns the server as a child process and writes one JSON-RPC message per line into its stdin; the server replies on stdout, also one message per line, and may write human-oriented logs to stderr, which the host may capture or ignore. There is no network, no port, no handshake beyond the protocol itself. <strong>Streamable HTTP</strong>: each message is an HTTP POST to a single MCP endpoint, with the reply arriving either as a plain JSON object or as a request-scoped <code>text/event-stream</code> for long-running work; authentication rides on standard HTTP headers. Protocol semantics are identical on both bindings — only framing and delivery change. <a class="src" href="#r3">[Transport spec]</a></p>
 <p>Message direction is deliberately asymmetric: clients send requests and notifications, servers send responses and notifications, and nothing else exists. Cancellation follows the binding — a <code>notifications/cancelled</code> message on stdio, closing the response stream on HTTP. <a class="src" href="#r3">[Transport spec]</a></p>
-<figure><div class="flow">
-  <div class="node in">Spawn<small>host starts child process</small></div>
-  <div class="node">server/discover<small>versions and capabilities</small></div>
-  <div class="node">tools/list<small>names and JSON Schemas</small></div>
-  <div class="node fz">tools/call<small>arguments in, content out</small></div>
-</div>
-<figcaption>The MCP data layer in order: discovery, then listing, then execution — all plain request/response pairs.</figcaption></figure>
+<figure><ol class="flow" aria-label="MCP discovery, listing, then a tool call">
+  <li><b>Spawn</b><span>host starts child process</span></li>
+  <li><b>server/discover</b><span>versions and capabilities</span></li>
+  <li><b>tools/list</b><span>names and JSON Schemas</span></li>
+  <li><b>tools/call</b><span>arguments in, content out</span></li>
+</ol><figcaption>The MCP data layer in order: discovery, then listing, then execution — all plain request/response pairs.</figcaption></figure>
 <p>The <em>data layer</em> defines what the messages mean. Servers expose three <strong>primitives</strong>: <strong>tools</strong> (executable functions with a JSON Schema for arguments — the ones the model decides to call), <strong>resources</strong> (readable data such as a file's contents or a database schema), and <strong>prompts</strong> (reusable templates for structuring conversations). Each has discovery methods (<code>tools/list</code>, <code>resources/list</code>), and tools add <code>tools/call</code> for execution. Clients discover what a server supports with <code>server/discover</code>, which returns the supported protocol versions and a capabilities object, for example <code>{"tools": {"listChanged": true}}</code>. Every later request also carries the protocol version and the client's own capabilities in a metadata field, so the design can treat requests as self-contained. <a class="src" href="#r2">[Architecture]</a></p>
 <p>A concrete turn looks like this — first the listing, then one call:</p>
 <pre><code>--&gt; {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
@@ -119,14 +89,13 @@ footer{text-align:center;font:.6rem var(--mono);color:var(--mut);margin-top:3rem
       "agentCapabilities":{"loadSession":true,
         "promptCapabilities":{"image":true}}}}</code></pre>
 <p>Then comes the shape that makes ACP different from MCP: a <strong>prompt turn</strong>. The client sends <code>session/prompt</code> with content blocks; that single request stays open — a pending JSON-RPC request — while the agent streams progress back as <code>session/update</code> notifications, each tagged with a variant field. The variants are the editor's UI vocabulary: <code>agent_message_chunk</code> (streamed answer text), <code>agent_thought_chunk</code> (reasoning), <code>tool_call</code> and <code>tool_call_update</code> (a tool appearing, moving to <code>in_progress</code>, finishing with content), <code>plan</code> (the to-do list the agent is following), <code>usage_update</code> (tokens used and dollars spent), plus mode, slash-command, and session metadata updates. Only when the work ends does the agent answer the original request with a <code>stopReason</code> such as <code>end_turn</code>, <code>max_tokens</code>, <code>refusal</code>, or <code>cancelled</code>. <a class="src" href="#r9">[Prompt turn]</a></p>
-<figure><div class="flow">
-  <div class="node in">session/prompt<small>user message, request stays open</small></div>
-  <div class="node">session/update<small>plan, chunks, tool_call</small></div>
-  <div class="node">request_permission<small>agent asks the editor</small></div>
-  <div class="node">tool_call_update<small>in_progress → completed</small></div>
-  <div class="node fz">stopReason<small>end_turn closes the request</small></div>
-</div>
-<figcaption>One ACP turn: a single request answered at the end, with everything in between arriving as notifications.</figcaption></figure>
+<figure><ol class="flow" aria-label="One ACP prompt turn in five steps">
+  <li><b>session/prompt</b><span>user message, request stays open</span></li>
+  <li><b>session/update</b><span>plan, chunks, tool_call</span></li>
+  <li><b>request_permission</b><span>agent asks the editor</span></li>
+  <li><b>tool_call_update</b><span>in_progress → completed</span></li>
+  <li><b>stopReason</b><span>end_turn closes the request</span></li>
+</ol><figcaption>One ACP turn: a single request answered at the end, with everything in between arriving as notifications.</figcaption></figure>
 <p>Two design choices carry most of ACP's weight. First, traffic is <strong>bidirectional</strong>. While the prompt request is pending, the agent can issue its own requests back to the editor: <code>session/request_permission</code> before running a dangerous command, <code>fs/read_text_file</code> and <code>fs/write_text_file</code> to touch the workspace through the editor rather than directly, <code>terminal/create</code> to run shell commands in a managed pane, and <code>elicitation/create</code> to ask the user a structured question. The agent never needs its own filesystem privileges — the editor is the gatekeeper. <a class="src" href="#r6">[ACP overview]</a></p>
 <p>Second, interruption is first-class. The client may send <code>session/cancel</code> at any moment; it then marks unfinished tool calls as cancelled and answers any pending permission requests with a <code>cancelled</code> outcome, while the agent must abort model calls and in-flight tools and — critically — must convert whatever exception its libraries throw into the meaningful <code>cancelled</code> stop reason, because editors display raw errors to users. <a class="src" href="#r9">[Prompt turn]</a></p>
 
@@ -148,7 +117,7 @@ footer{text-align:center;font:.6rem var(--mono);color:var(--mut);margin-top:3rem
 </ol>
 <p>The pattern is the opposite of each other: MCP began as one company's protocol and spent a year buying neutrality through a foundation; ACP began as one editor's protocol and grew by getting rival editors and agents to adopt it — its ecosystem now lists Zed, JetBrains, VS Code, Emacs and Neovim as clients, and Claude, Codex, Gemini CLI and others as agents. <a class="src" href="#r12">[Zed ACP]</a></p>
 
-<h2>How the ideas connect</h2>
+<h2 id="s6">How the ideas connect</h2>
 <div class="kg">
   <div><h4>Needs first</h4><a href="#s1">JSON-RPC 2.0</a><a href="#s2">Pipes and subprocesses</a><a href="#r4">LSP precedent</a></div>
   <div><h4>This topic</h4><a class="me" href="#top">MCP and ACP</a><a href="#s2">Primitives: tools, resources, prompts</a><a href="#s3">Typed session updates</a><a href="#s3">Capability negotiation</a></div>
@@ -167,10 +136,10 @@ footer{text-align:center;font:.6rem var(--mono);color:var(--mut);margin-top:3rem
 <tr><td>MCP</td><td>contrasts-with</td><td>ACP (tool plane vs conversation plane)</td></tr></table>
 <p class="cap">Edges follow the descriptions in the MCP architecture overview and the ACP architecture page. <a class="src" href="#r2">[Architecture]</a> <a class="src" href="#r5">[ACP architecture]</a></p>
 
-<h2>What this does not show</h2>
+<h2 id="s7">What this does not show</h2>
 <p>Three limits deserve explicit words. <strong>First, the moving target:</strong> MCP's revision history is aggressive — recent versions moved to per-request metadata and deprecated server-initiated requests such as model sampling, and ACP's v2 draft would restructure the prompt lifecycle and permission model, so any wire-level detail here should be re-checked against the current spec before you implement it. <a class="src" href="#r3">[Transport spec]</a> <a class="src" href="#r14">[v2 draft]</a> <strong>Second, remote ACP is unfinished:</strong> stdio dominates both protocols today, and ACP's own documentation marks streamable HTTP for agents as a draft in progress, so cloud-hosted agents are not yet a first-class story. <a class="src" href="#r7">[ACP transports]</a> <strong>Third, this page assumes trust it does not examine:</strong> ACP is explicitly designed for an editor talking to a model you trust, where the editor hands the agent filesystem and MCP access; the permission requests are the control surface, and how strictly an implementation gates them is a security question this page does not answer. <a class="src" href="#r5">[ACP architecture]</a> Also out of scope: model quality, prompt design, and any performance comparison — the protocols only guarantee delivery of messages, not what the model does with them. <a class="src" href="#r2">[Architecture]</a></p>
 
-<h2>Go deeper</h2>
+<h2 id="s8">Go deeper</h2>
 <ul>
 <li><a href="https://modelcontextprotocol.io/docs/getting-started/intro">MCP: What is Model Context Protocol?</a> — the official plain-language introduction.</li>
 <li><a href="https://agentclientprotocol.com/get-started/introduction">ACP: Introduction</a> — why editors and agents needed a standard.</li>
@@ -179,7 +148,7 @@ footer{text-align:center;font:.6rem var(--mono);color:var(--mut);margin-top:3rem
 <li><a href="https://www.jsonrpc.org/specification">JSON-RPC 2.0 specification</a> — the 30-page foundation under both.</li>
 </ul>
 
-<h2>References</h2>
+<h2 id="refs">References</h2>
 <ol class="refs">
   <li id="r1"><a class="t" href="https://modelcontextprotocol.io/docs/getting-started/intro">MCP — What is the Model Context Protocol?</a><span class="d">Supports the USB-C framing, the N×M integration problem, and the ecosystem of clients (Claude, ChatGPT, VS Code, Cursor). Sections "What is MCP" and "Why does MCP matter".</span></li>
   <li id="r2"><a class="t" href="https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture">MCP — Architecture overview</a><span class="d">Supports host/client/server roles, the data-layer and transport-layer split, the three server primitives, discovery via server/discover, content blocks, and notification semantics. Sections "Participants", "Layers", "Primitives", "Notifications".</span></li>
@@ -196,5 +165,5 @@ footer{text-align:center;font:.6rem var(--mono);color:var(--mut);margin-top:3rem
   <li id="r13"><a class="t" href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation">Linux Foundation press release — Agentic AI Foundation formed</a><span class="d">Supports the November 2024 open-sourcing date, founding contributions from Anthropic, Block, and OpenAI, and adoption across Claude, Cursor, Copilot, Gemini, VS Code, and ChatGPT.</span></li>
   <li id="r14"><a class="t" href="https://agentclientprotocol.com/announcements/acp-v2-draft">ACP announcement — v2 available in draft</a><span class="d">Supports the claim that a v2 protocol revision is published in draft form for review alongside stable v1.</span></li>
 </ol>
-<footer>Generated by phil-OKF</footer>
-</div></div></body></html>
+<footer>Generated by <a href="https://github.com/frypan05/philosopher-OKF" target="_blank" rel="noopener">philosopher (phil-OKF)</a></footer>
+</div></div></div></body></html>
