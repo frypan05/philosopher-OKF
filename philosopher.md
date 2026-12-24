@@ -131,11 +131,7 @@ Edit `workflow.md` first; this pointer stays only so the bundle index remains co
 
 # Design intent
 
-<<<<<<< Updated upstream
-A calm paper-style page: serif body, tiny uppercase mono labels, centered title, hero diagram, literal headings that name the content or state a checkable fact, amber highlights on one definition, rule, or exact cost per section, and a references list that says what each entry supports. Copy the base CSS verbatim, then fill the skeleton.
-=======
 A calm paper-style page: serif body, tiny uppercase mono labels, centered title, hero timeline diagram, literal headings that name the content or state a checkable fact, amber highlights on one definition, rule, or exact cost per section, and a references list that says what each entry supports. Copy the base CSS verbatim, then fill the skeleton.
->>>>>>> Stashed changes
 
 # Base CSS (paste into one `<style>` tag)
 
@@ -174,17 +170,10 @@ Bars, timelines, formulas, collapsibles, code blocks, images, and print styles l
 </header>
 <hr>
 
-<<<<<<< Updated upstream
-<figure><div class="flow"><!-- 3 to 5 .node items --></div>
-<figcaption>One-line description of what the figure shows</figcaption></figure>
-
-<h2>Heading that names the content or states a checkable fact</h2>
-=======
 <figure><ol class="flow"><!-- 3 to 8 li items: <li><b>Label</b><span>Text</span></li> --></ol>
 <figcaption>One-line description of what the figure shows</figcaption></figure>
 
 <h2 id="s1">Heading that names the content or states a checkable fact</h2>
->>>>>>> Stashed changes
 <p>Literal definition, then one worked trace with real values. Define terms once. <a class="src" href="#r1">[Section 2.1]</a></p>
 <p><mark>One definition, rule, exact cost, or threshold.</mark></p>
 
