@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bit manipulation data structures</title><style>:root{--ink:#1d1c1b;--mut:#6c6863;--line:#e6e3de;--hl:#fde7c4;--ac:#5b4fc7;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--serif:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--sh:0 2px 4px rgba(0,0,0,.07),0 10px 30px rgba(0,0,0,.1)}*{box-sizing:border-box}body{margin:0;background:#f6f6f5;color:var(--ink);font:17px/1.85 var(--serif)}.page{max-width:56rem;margin:2rem auto;background:#fff;box-shadow:var(--sh)}.toc{padding:1.1rem 1.5rem;border-bottom:1px solid var(--line);font:.7rem/2.05 var(--mono);display:flex;flex-direction:row;flex-wrap:wrap;gap:0 1.2rem}.toc b{width:100%;font-size:.7rem;font-weight:600;margin:0 0 .35rem;letter-spacing:.02em}.toc a{text-decoration:none;color:var(--mut)}.toc a:hover{color:var(--ink)}.sheet{padding:2.5rem 3rem 3.5rem;min-width:0}.col{max-width:38rem;margin:0 auto}header{text-align:center}.eyebrow,.cap,figcaption,th,.src,.kg h4{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em}.eyebrow{font-size:.62rem;color:var(--mut);text-align:center}h1{font-weight:400;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.12;margin:1rem 0 1.4rem}.deck{color:var(--mut);font-size:.95rem;line-height:1.9;margin:0 auto 1.3rem}.orig{font:.7rem var(--mono);text-decoration:none;border-bottom:1px solid var(--line)}hr{border:0;border-top:1px solid var(--mut);width:1.2rem;margin:3rem auto}h2{font-size:1rem;margin:3.2rem 0 1rem}h3{font-size:.95rem;font-style:italic;margin:2rem 0 .6rem}p,li,dd{font-size:.95rem}p{margin:0 0 1.25rem;text-align:justify;hyphens:auto}mark{background:var(--hl);color:inherit;padding:.1em .2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}a{color:inherit}a.src{font-size:.58rem;color:var(--mut);text-decoration:none;border-bottom:1px dotted var(--mut);white-space:nowrap}.note{font:.78rem/1.6 var(--mono);color:var(--mut);border-left:2px solid var(--line);padding:.2rem .8rem;margin:1.5rem 0}figure{margin:2.5rem 0;text-align:center}figcaption,.cap{font-size:.6rem;line-height:1.5;color:var(--mut);margin-top:.8rem}table{width:100%;border-collapse:collapse;font-size:.85rem;margin:1.5rem 0;box-shadow:var(--sh);border-radius:8px;overflow:hidden}th,td{padding:.5rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:.58rem;color:var(--mut)}.kg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin:1.5rem 0}.kg>div{display:flex;flex-direction:column;gap:.5rem;position:relative}.kg>div+div:before{content:"\2192";position:absolute;left:-1.2rem;top:50%;color:var(--ac)}.kg h4{margin:0;font-size:.58rem;color:var(--mut);text-align:center}.kg a{border:1px solid var(--line);border-radius:6px;padding:.4rem .6rem;font-size:.8rem;text-align:center;text-decoration:none}.kg .me{border-color:var(--ac);background:#f3f2fc}code{font-family:var(--mono);font-size:.85em}.refs{list-style:none;counter-reset:r;padding:0;margin:1.5rem 0}.refs li{counter-increment:r;position:relative;padding:1rem 0 1rem 2.2rem;border-top:1px solid var(--line)}.refs li:before{content:counter(r) ".";position:absolute;left:0;top:1.2rem;font:.6rem var(--mono);color:var(--mut)}.refs a.t{font-weight:700;font-size:.9rem;text-decoration:none}.refs .d{display:block;font-size:.75rem;line-height:1.6;color:var(--mut)}footer{text-align:center;font:.75rem var(--mono);color:var(--mut);margin-top:3rem}footer a{color:var(--ac);text-decoration:underline}@media(min-width:1344px){.toc{position:fixed;top:4.5rem;left:calc(50% - 41rem);width:11.5rem;padding:0;border-bottom:0;flex-direction:column;flex-wrap:nowrap;gap:0}.toc b{width:auto;margin:0 0 .6rem}}@media(max-width:640px){.page{margin:0}.sheet{padding:1.75rem 1.25rem 3rem}}@media(max-width:560px){.kg{grid-template-columns:1fr}.kg>div+div:before{content:"\2193";left:50%;top:-1.3rem}}
+/* timeline flow diagram */
+.flow{--ax:#555;list-style:none;position:relative;display:grid;grid-auto-columns:minmax(0,1fr);grid-template-rows:1fr 1fr;margin:1.5rem 0;padding:0;text-align:left;font:.68rem/1.55 var(--mono);-webkit-print-color-adjust:exact;print-color-adjust:exact}.flow::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--ax)}.flow::after{content:"";position:absolute;right:0;top:50%;width:.5rem;height:.5rem;border:solid var(--ax);border-width:1px 1px 0 0;transform:translateY(calc(-50% + .5px)) rotate(45deg)}.flow li{--g:2rem;--c:#0a0a0a;position:relative;min-width:0;margin:0;padding:0 .4rem 0 1rem;font-size:inherit;overflow-wrap:break-word}.flow li::before{content:"";position:absolute;left:0;width:.6rem;height:.6rem;border-radius:50%;background:var(--c)}.flow li::after{content:"";position:absolute;left:calc(.3rem - .5px);border-left:1px dashed var(--ax)}.flow b{display:block;font:600 .72rem/1.5 var(--serif)}.flow span{display:block}.flow li:nth-child(odd){grid-row:1;align-self:end;padding-bottom:var(--g)}.flow li:nth-child(odd)::before{top:.25rem}.flow li:nth-child(odd)::after{top:1rem;bottom:0}.flow li:nth-child(odd) span{width:fit-content;max-width:100%;margin-top:.4rem;padding:.3rem .65rem;border-radius:.6rem;background:var(--c);color:#111}.flow li:nth-child(even){grid-row:2;align-self:start;padding-top:var(--g)}.flow li:nth-child(even)::before{top:calc(var(--g) + .25rem)}.flow li:nth-child(even)::after{top:0;height:calc(var(--g) + .25rem)}.flow li:nth-child(8n+1){--c:#de6538}.flow li:nth-child(8n+3){--c:#f7dc52}.flow li:nth-child(8n+5){--c:#8699f5}.flow li:nth-child(8n+7){--c:#76bb87}.flow li:nth-child(4n+2),.flow li:nth-child(4n+3){--g:5rem}.flow li:nth-child(1){grid-column:1/span 2}.flow li:nth-child(2){grid-column:2/span 2}.flow li:nth-child(3){grid-column:3/span 2}.flow li:nth-child(4){grid-column:4/span 2}.flow li:nth-child(5){grid-column:5/span 2}.flow li:nth-child(6){grid-column:6/span 2}.flow li:nth-child(7){grid-column:7/span 2}.flow li:nth-child(8){grid-column:8/span 2}@media(min-width:900px){figure>.flow{margin-left:-5rem;margin-right:-5rem}}@media(max-width:640px){.flow{display:block}.flow::before{left:.3rem;right:auto;top:0;bottom:0;border-top:0;border-left:1px solid var(--ax)}.flow::after{top:auto;bottom:0;left:.3rem;right:auto;transform:translateX(-50%) rotate(135deg)}.flow li:nth-child(n){padding:0 0 1.2rem 1.4rem}.flow li:nth-child(n)::before{top:.25rem}.flow li:nth-child(n)::after{display:none}}
+/* formula: <p class="eq">PV = &Sigma; CF<sub>t</sub> / (1 + r)<sup>t</sup></p> */
+.eq{text-align:center;font-size:1.05rem;margin:1.5rem 0}
+/* code block; inline <code> is already styled by the base */
+pre{overflow:auto;background:#f6f6f5;border:1px solid var(--line);border-radius:8px;padding:1rem;font:.78rem/1.6 var(--mono);box-shadow:var(--sh)}
+/* print polish */
+@media print{body{background:#fff}.sheet{padding:0}.orig{display:none}}
+</style></head>
+<body><div class="page"><nav class="toc" aria-label="Reference topics"><b>Bit structures</b><a href="#s1">Bit operators</a><a href="#s2">Bitset</a><a href="#s3">Bitmask DP</a><a href="#s4">Fenwick tree</a><a href="#s5">Rank and select</a><a href="#s6">Binary trie</a><a href="#s7">Bloom filter</a><a href="#s8">Roaring bitmap</a><a href="#s9">Choosing</a><a href="#s10">Concept map</a><a href="#s11">Limits</a><a href="#s12">Go deeper</a><a href="#refs">References</a></nav>
+<div class="sheet"><div class="col">
+<header><div class="eyebrow">Technology and engineering · Undergraduate · Deep</div>
+<h1>Bit manipulation data structures</h1>
+<p class="deck">These structures store information in the individual bits of machine words, so one 64-bit operation can act on 64 items. This page traces bit operators, bitsets, bitmask dynamic programming, Fenwick trees, rank and select, binary tries, Bloom filters and Roaring bitmaps.</p>
+<a class="orig" href="https://graphics.stanford.edu/~seander/bithacks.html">Read a primary source on bit operations</a></header>
+<hr>
+<figure><ol class="flow">
+<li><b>Operators</b><span>Test, set, clear bits</span></li><li><b>Bitset</b><span>One bit per element</span></li>
+<li><b>Bitmask DP</b><span>Integer names a subset</span></li><li><b>Fenwick tree</b><span>Lowest bit sets range</span></li>
+<li><b>Rank/select</b><span>Count and locate ones</span></li><li><b>Bit trie</b><span>Branch on each bit</span></li>
+<li><b>Bloom filter</b><span>Hashed bits, approximate</span></li><li><b>Roaring</b><span>Compressed bitmap chunks</span></li>
+</ol><figcaption>Order in which the page covers the topics</figcaption></figure>
+
+<h2 id="s1">Bit operators: the primitives every structure below uses</h2>
+<p>A bit is a 0 or 1, and bit i of an integer has the value 2<sup>i</sup>, counted from the right starting at 0. AND (&amp;) keeps bits set in both inputs, OR (|) keeps bits set in either, XOR (^) keeps bits that differ, NOT (~) flips all bits, and shifts (&lt;&lt;, &gt;&gt;) move bits left or right. On a fixed-width word each costs O(1).</p>
+<table><tr><th>Task</th><th>Expression</th><th>x = 44 (101100), i = 3</th></tr><tr><td>Test bit i</td><td>(x &gt;&gt; i) &amp; 1</td><td>1</td></tr><tr><td>Set bit i</td><td>x | (1 &lt;&lt; i)</td><td>44 (already set)</td></tr><tr><td>Clear bit i</td><td>x &amp; ~(1 &lt;&lt; i)</td><td>36 (100100)</td></tr><tr><td>Toggle bit i</td><td>x ^ (1 &lt;&lt; i)</td><td>36</td></tr><tr><td>Isolate lowest 1</td><td>x &amp; -x</td><td>4 (000100)</td></tr><tr><td>Remove lowest 1</td><td>x &amp; (x - 1)</td><td>40 (101000)</td></tr></table>
+<p>Removing the lowest 1 repeatedly counts the ones: 44, 40, 32, 0 takes three steps, so the count is 3. The loop runs once per set bit. <a class="src" href="#r1">[Counting bits set, Kernighan's way]</a> Python 3.10 added <code>int.bit_count()</code> for the same result. <a class="src" href="#r2">[int.bit_count]</a></p>
+<p><mark>x is a power of two exactly when x != 0 and x &amp; (x - 1) == 0.</mark> Without the first condition, 0 passes the test. <a class="src" href="#r1">[Determining if an integer is a power of 2]</a></p>
+<p class="note">Width matters. In C and C++, shifting a 32-bit value by 32 or more is undefined behavior, so write 1ULL &lt;&lt; i for 64-bit masks. Python integers have no fixed width, so ~x equals -x - 1.</p>
+
+<h2 id="s2">Bitset: set operations at 64 elements per instruction</h2>
+<p>A bitset is an array of words in which bit v is 1 when integer v belongs to the set. Membership, insert and delete cost O(1). Union and intersection of two sets over a universe of U values cost O(U/w), where w is the word width.</p>
+<p>Take A = {1, 3, 4}, stored as 011010 (26), and B = {0, 3, 5}, stored as 101001 (41). A &amp; B = 001000, which is {3}. A | B = 111011, which is {0, 1, 3, 4, 5}.</p>
+<pre><code>WORD = 64
+bits = [0] * ((U + WORD - 1) // WORD)
+
+def add(v):      bits[v // WORD] |= 1 &lt;&lt; (v % WORD)
+def discard(v):  bits[v // WORD] &amp;= ~(1 &lt;&lt; (v % WORD))
+def has(v):      return (bits[v // WORD] &gt;&gt; (v % WORD)) &amp; 1</code></pre>
+<p>For U = 1,000,000 the raw bits take 125,000 bytes. The cost depends on U and not on how many elements are present: storing the single value 4,000,000,000 in a flat bitset needs about 500 MB. Roaring bitmaps, below, address that case. A Python list adds object overhead, so these byte counts apply to packed arrays.</p>
+
+<h2 id="s3">Bitmask dynamic programming: an integer as a subset</h2>
+<p>A bitmask is an integer whose n low bits record which of n items are chosen, so the numbers 0 to 2<sup>n</sup> - 1 list every subset. Dynamic programming over masks stores one answer per subset.</p>
+<p>Example: three workers, three jobs, one job each, minimum total cost. The costs by worker (jobs 0, 1, 2) are [9, 2, 7], [6, 4, 3] and [5, 8, 1]. Let dp[mask] be the cheapest way to give the jobs in mask to the first k workers, where k is the number of ones in mask.</p>
+<table><tr><th>mask (jobs 210)</th><th>Workers placed</th><th>dp</th><th>Best last choice</th></tr><tr><td>000</td><td>0</td><td>0</td><td>none</td></tr><tr><td>001</td><td>1</td><td>9</td><td>worker 0, job 0</td></tr><tr><td>010</td><td>1</td><td>2</td><td>worker 0, job 1</td></tr><tr><td>100</td><td>1</td><td>7</td><td>worker 0, job 2</td></tr><tr><td>011</td><td>2</td><td>8</td><td>worker 1, job 0</td></tr><tr><td>101</td><td>2</td><td>12</td><td>worker 1, job 2</td></tr><tr><td>110</td><td>2</td><td>5</td><td>worker 1, job 2</td></tr><tr><td>111</td><td>3</td><td>9</td><td>worker 2, job 2</td></tr></table>
+<p>The answer is 9: worker 0 takes job 1 (2), worker 1 takes job 0 (6), worker 2 takes job 2 (1).</p>
+<pre><code>dp = [float('inf')] * (1 &lt;&lt; n)
+dp[0] = 0
+for mask in range(1 &lt;&lt; n):
+    k = bin(mask).count('1')          # next worker
+    for j in range(n):
+        if k &lt; n and not mask &gt;&gt; j &amp; 1:
+            new = mask | 1 &lt;&lt; j
+            dp[new] = min(dp[new], dp[mask] + cost[k][j])</code></pre>
+<p><mark>This runs in O(n · 2<sup>n</sup>) time and O(2<sup>n</sup>) memory.</mark> At n = 20 the table has about one million entries. At n = 40 it has about 1.1 trillion, which does not fit in ordinary memory.</p>
+<p>To visit every non-empty subset of a mask m, start at s = m and repeat s = (s - 1) &amp; m until s is 0. For m = 1011 the order is 1011, 1010, 1001, 1000, 0011, 0010, 0001. Doing this for all masks of n bits costs O(3<sup>n</sup>) in total, because each item is outside the mask, in the mask only, or in both. <a class="src" href="#r3">[Enumerating submasks]</a></p>
+
+<h2 id="s4">Fenwick tree: prefix sums and point updates in O(log n)</h2>
+<p>A Fenwick tree (binary indexed tree) is an array t where, using 1-based indexes, t[i] holds the sum of the last lowbit(i) values ending at position i, with lowbit(i) = i &amp; -i. It supports adding to one element and summing a prefix, each in O(log n), with n stored numbers. <a class="src" href="#r4">[One-based indexing]</a></p>
+<p>Use the values a = [3, 2, -1, 6, 5, 4, -3, 3].</p>
+<table><tr><th>i</th><th>binary</th><th>lowbit</th><th>covers</th><th>t[i]</th></tr><tr><td>1</td><td>0001</td><td>1</td><td>a1</td><td>3</td></tr><tr><td>2</td><td>0010</td><td>2</td><td>a1..a2</td><td>5</td></tr><tr><td>3</td><td>0011</td><td>1</td><td>a3</td><td>-1</td></tr><tr><td>4</td><td>0100</td><td>4</td><td>a1..a4</td><td>10</td></tr><tr><td>5</td><td>0101</td><td>1</td><td>a5</td><td>5</td></tr><tr><td>6</td><td>0110</td><td>2</td><td>a5..a6</td><td>9</td></tr><tr><td>7</td><td>0111</td><td>1</td><td>a7</td><td>-3</td></tr><tr><td>8</td><td>1000</td><td>8</td><td>a1..a8</td><td>19</td></tr></table>
+<p>To find the sum of the first 7 values, read t[7], remove the lowest bit to get 6, then 4, then 0: -3 + 9 + 10 = 16. To add 4 to a3, add lowbit each step: indexes 3, 4, 8 change to 3, 14 and 23.</p>
+<pre><code>def add(i, delta):          # 1 &lt;= i &lt;= n
+    while i &lt;= n:
+        t[i] += delta
+        i += i &amp; -i
+
+def prefix(i):              # sum of a[1..i]
+    s = 0
+    while i &gt; 0:
+        s += t[i]
+        i &amp;= i - 1
+    return s</code></pre>
+<p>A range sum is prefix(r) - prefix(l - 1). The tree can be built in O(n) by adding each entry once into the next range that contains it. <a class="src" href="#r4">[Linear construction]</a></p>
+<p>Calling add(0, x) loops forever, because 0 &amp; -0 is 0 and i never advances. The subtraction used for range sums also needs an inverse operation, so this form does not answer arbitrary range minimum queries. A segment tree does.</p>
+
+<h2 id="s5">Rank and select: queries on a fixed bitvector</h2>
+<p>For a bitvector B, rank1(i) is the number of ones before position i, and select1(k) is the position of the k-th one. A succinct structure answers these while adding only o(n) bits to the n bits of data, meaning the extra share shrinks toward zero as n grows.</p>
+<p>Take B = 1011 0010 1110 0101, positions 0 to 15 from left to right. Store the running count at each 8-bit superblock (0, 4) and the count inside the superblock at each 4-bit block (0, 3, 0, 3).</p>
+<p>rank1(11) reads the second superblock (4), its first block (0), and then counts the ones at positions 8, 9 and 10 (3). The result is 7. select1(5) is position 8, since the ones sit at 0, 2, 3, 6, 8, 9, 10, 13 and 15.</p>
+<p class="eq">rank1(i) = super[i / S] + block[i / b] + popcount(part of the block before i)</p>
+<p><mark>Jacobson's two-level layout answers rank in O(1) with O(n log log n / log n) extra bits.</mark> <a class="src" href="#r5">[Rank]</a> Select is harder because the k-th one can be anywhere. Clark's structure separates dense and sparse regions to answer it in O(1) with o(n) extra bits. <a class="src" href="#r5">[Select]</a></p>
+<p>The counters describe one fixed bit string. Flipping bit 0 changes every later superblock count, which is O(n / S) work. If bits change often, a Fenwick tree over the per-word popcounts gives O(log n) updates and rank.</p>
+
+<h2 id="s6">Binary trie: maximum XOR in one walk per query</h2>
+<p>A binary trie is a tree with up to two children per node, labelled 0 and 1, where a root-to-leaf path spells a number from its highest bit down. With W-bit keys, insert, delete and lookup cost O(W), and n keys use at most 1 + nW nodes.</p>
+<p>Insert 3 (00011), 10 (01010), 5 (00101) and 25 (11001). To find the key with the largest XOR against q = 5 (00101), take the opposite bit of q at each level when that child exists. The first step wants 1 and reaches 11001. Only 25 lies below it, so the answer is 5 ^ 25 = 28.</p>
+<pre><code>def max_xor(root, q, W):     # root: nested dicts, at least one key
+    node, result = root, 0
+    for i in range(W - 1, -1, -1):
+        want = 1 - (q &gt;&gt; i &amp; 1)
+        if want in node:
+            result |= 1 &lt;&lt; i
+            node = node[want]
+        else:
+            node = node[1 - want]
+    return result</code></pre>
+<p>The greedy choice is correct because 2<sup>i</sup> exceeds the sum of all lower powers of two. Memory is the failure case: a million random 32-bit keys create tens of millions of nodes. Deletion also needs a count in each node, or removing one key can remove a path that another key shares.</p>
+
+<h2 id="s7">Bloom filter: approximate membership in a bit array</h2>
+<p>A Bloom filter is an m-bit array with k hash functions. Insert sets k bits. A query answers "possibly present" if all k bits are set and "definitely absent" if any is 0.</p>
+<p>With m = 16, k = 2, h1(x) = x mod 16 and h2(x) = (x div 4 + 7) mod 16, inserting 5 sets bits 5 and 8, and inserting 12 sets bits 12 and 10. Querying 7 finds bit 7 clear, so 7 is absent. Querying 21 checks bits 5 and 12, both set, although 21 was never inserted. That is a false positive. These hashes are for hand tracing only.</p>
+<p class="eq">p &asymp; (1 - e<sup>-kn/m</sup>)<sup>k</sup>, &nbsp; best k &asymp; (m / n) ln 2</p>
+<p><mark>For a 1% false positive rate, use about 9.6 bits per element and k = 7.</mark> One million elements then need about 1.2 MB. The formula is an approximation that assumes independent, uniform hashing, and the exact rate is somewhat different, mainly for small filters. <a class="src" href="#r6">[Abstract]</a></p>
+<p>Inserting far more than the planned n fills the array and drives p toward 1. A plain filter cannot delete, since clearing a bit may erase evidence of another element.</p>
+
+<h2 id="s8">Roaring bitmap: a container chosen per 65,536 values</h2>
+<p>A Roaring bitmap stores 32-bit integers by using the high 16 bits as a chunk key and keeping the low 16 bits in a container. The value 1,000,000 goes to chunk 15 with low part 16,960. <a class="src" href="#r7">[Section 2]</a></p>
+<table><tr><th>Container</th><th>Layout</th><th>Size in bytes</th><th>Used when</th></tr><tr><td>Array</td><td>sorted 16-bit values</td><td>2c + 2 for c values</td><td>at most 4096 values</td></tr><tr><td>Bitmap</td><td>1024 words of 64 bits</td><td>8192</td><td>more than 4096 values</td></tr><tr><td>Run</td><td>(start, length - 1) pairs</td><td>2 + 4r for r runs</td><td>smaller than the other two</td></tr></table>
+<p><mark>The array limit is 4096 because 4096 values of 2 bytes each equal the 8 kB bitmap.</mark> <a class="src" href="#r7">[Section 4]</a></p>
+<p>The integers 0 to 999 form one run, which takes 6 bytes against 2002 as an array. Set operations pick an algorithm for each pair of container types. <a class="src" href="#r7">[Section 5]</a> Values scattered one per chunk give no compression benefit, because every value then carries its own key and container overhead.</p>
+
+<h2 id="s9">Choosing a structure</h2>
+<table><tr><th>Need</th><th>Use</th><th>Cost</th><th>Limit</th></tr><tr><td>Exact set over a small dense range</td><td>Bitset</td><td>O(1) member, O(U/w) union</td><td>memory grows with U</td></tr><tr><td>Exact set, large or uneven range</td><td>Roaring</td><td>depends on containers</td><td>integers only</td></tr><tr><td>Sums with updates</td><td>Fenwick tree</td><td>O(log n)</td><td>needs an invertible operation</td></tr><tr><td>Counts on fixed bits</td><td>Rank/select</td><td>O(1) query</td><td>costly updates</td></tr><tr><td>XOR or prefix queries</td><td>Binary trie</td><td>O(W)</td><td>many nodes</td></tr><tr><td>Cheap pre-check before a slow lookup</td><td>Bloom filter</td><td>O(k)</td><td>false positives</td></tr><tr><td>Choose among about 20 items</td><td>Bitmask DP</td><td>O(n 2<sup>n</sup>)</td><td>exponential growth</td></tr></table>
+
+<h2 id="s10">How the ideas connect</h2>
+<div class="kg">
+<div><h4>Needs first</h4><a href="#s1">Bit operators</a><a href="#s6">Trees</a><a href="#s7">Hash functions</a></div>
+<div><h4>This topic</h4><a class="me" href="#s9">Bit structures</a><a href="#s2">Bitset</a><a href="#s4">Fenwick tree</a><a href="#s5">Rank/select</a></div>
+<div><h4>Leads to</h4><a href="#s3">Bitmask DP</a><a href="#s6">Binary trie</a><a href="#s7">Bloom filter</a><a href="#s8">Roaring</a></div></div>
+<table><tr><th>From</th><th>Relation</th><th>To</th></tr><tr><td>Bit structures</td><td>requires</td><td>Bit operators</td></tr><tr><td>Binary trie</td><td>requires</td><td>Trees</td></tr><tr><td>Bloom filter</td><td>requires</td><td>Hash functions</td></tr><tr><td>Bitset</td><td>part-of</td><td>Bit structures</td></tr><tr><td>Fenwick tree</td><td>part-of</td><td>Bit structures</td></tr><tr><td>Rank/select</td><td>part-of</td><td>Bit structures</td></tr><tr><td>Bitset</td><td>enables</td><td>Bloom filter</td></tr><tr><td>Bitset</td><td>part-of</td><td>Roaring</td></tr><tr><td>Bit operators</td><td>applied-in</td><td>Bitmask DP</td></tr></table>
+
+<h2 id="s11">What this does not show</h2>
+<p>Segment trees, wavelet trees, hash array mapped tries, van Emde Boas trees, cuckoo filters and chess bitboards are left out. No benchmarks were run, and real speed depends on cache behavior, compiler and processor. Big-O figures for bit tries and bitsets treat word operations as constant time.</p>
+
+<h2 id="s12">Go deeper</h2>
+<p>Practice in this order: the operator table by hand, then <a href="https://graphics.stanford.edu/~seander/bithacks.html">Bit Twiddling Hacks</a>, then the <a href="https://cp-algorithms.com/data_structures/fenwick.html">Fenwick tree article</a>, then the <a href="https://web.stanford.edu/class/archive/cs/cs166/cs166.1226/lectures/14/Slides14.pdf">Stanford CS166 slides</a>, then the <a href="https://arxiv.org/pdf/1603.06549v4.pdf">Roaring paper</a>.</p>
+<h2 id="refs">References</h2><ol class="refs"><li id="r1"><a class="t" href="https://graphics.stanford.edu/~seander/bithacks.html">S. E. Anderson, Bit Twiddling Hacks</a><span class="d">Power-of-two test and bit counting.</span></li><li id="r2"><a class="t" href="https://docs.python.org/3/library/stdtypes.html#int.bit_count">Python documentation: int.bit_count</a><span class="d">Built-in popcount. Not opened for this page.</span></li><li id="r3"><a class="t" href="https://cp-algorithms.com/algebra/all-submasks.html">cp-algorithms: Submask enumeration</a><span class="d">Submask loop and the 3^n bound. Not opened for this page.</span></li><li id="r4"><a class="t" href="https://cp-algorithms.com/data_structures/fenwick.html">cp-algorithms: Fenwick tree</a><span class="d">Queries, updates and linear construction.</span></li><li id="r5"><a class="t" href="https://web.stanford.edu/class/archive/cs/cs166/cs166.1226/lectures/14/Slides14.pdf">Stanford CS166, lecture 14 slides</a><span class="d">Rank and select bounds.</span></li><li id="r6"><a class="t" href="https://www.nist.gov/publications/new-analysis-false-positive-rate-bloom-filter">NIST: A new analysis of the false positive rate of a Bloom filter</a><span class="d">The classic false positive formula is not exact. Only the search listing was seen.</span></li><li id="r7"><a class="t" href="https://arxiv.org/pdf/1603.06549v4.pdf">Roaring bitmap paper (arXiv 1603.06549)</a><span class="d">Containers, thresholds, sizes and set operations.</span></li></ol>
+<footer>Generated by <a href="https://github.com/frypan05/philosopher-OKF" target="_blank" rel="noopener">philosopher (phil-OKF)</a></footer></div></div></div></body></html>
