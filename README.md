@@ -4,6 +4,10 @@ One folder that teaches any model how to explain **any topic** as a single, whit
 
 The knowledge lives in an [Open Knowledge Format](https://okf.md/spec/) (OKF) bundle: plain Markdown with YAML frontmatter, no SDK, any model can read it.
 
+## Example Output
+
+Live example: [MCP and ACP: two protocols that make AI programs talk](https://frypan05.github.io/philosopher-OKF/examples/mcp-and-acp.html)
+
 ![Example Output](image.png)
 ![E-1](image_2.png)
 ![E-2](image_1.png)
